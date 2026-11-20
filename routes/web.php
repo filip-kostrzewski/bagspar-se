@@ -59,6 +59,7 @@ Route::view('/guider/rotavdrag-fonsterrenovering', 'guides.rot')->name('guides.r
 Route::view('/guider/offert-fonsterrenovering', 'guides.quote')->name('guides.quote');
 Route::view('/guider/fonsterrenovering-kulturhistorisk-byggnad', 'guides.heritage')->name('guides.heritage');
 Route::view('/guider/efterkalkyl-fonsterrenovering', 'guides.costing')->name('guides.costing');
+Route::view('/guider/reklamation-fonsterrenovering', 'guides.complaint')->name('guides.complaint');
 Route::redirect('/integritet', '/integritetspolicy', 301);
 Route::view('/integritetspolicy', 'privacy')->name('privacy');
 Route::view('/villkor', 'terms')->name('terms');

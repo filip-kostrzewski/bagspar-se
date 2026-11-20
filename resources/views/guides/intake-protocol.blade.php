@@ -30,7 +30,7 @@
 
         <h2>Låt kunden godkänna innan arbetet börjar</h2>
         <p>Protokollet gör mest nytta när kunden har sett det innan verkstaden börjar arbeta. Kunden kan gå igenom bågarna på plats när de hämtas, eller få en länk och titta senare. I båda fallen sparas vem som godkände och när.</p>
-        <p>Om kunden har frågor är det enklare att reda ut dem nu än när bågen redan är skrapad och skicket inte längre syns.</p>
+        <p>Om kunden har frågor är det enklare att reda ut dem nu än när bågen redan är skrapad och skicket inte längre syns. Hur protokollet används om kunden senare reklamerar står i guiden om <a href="{{ route('guides.complaint') }}">reklamation efter fönsterrenovering</a>.</p>
 
         <h2>Mottagningsprotokollet i Bågspår</h2>
         <p>I Bågspår skrivs skicket vid mottagning direkt på varje bågs arbetskort, och bilderna före läggs på samma kort. På projektsidan visas hur många bågar som har anmärkningar och hur många som har bilder före. Protokollet kan visas eller laddas ner som PDF.</p>

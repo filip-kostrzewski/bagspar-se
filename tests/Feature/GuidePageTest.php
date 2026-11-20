@@ -525,6 +525,64 @@ class GuidePageTest extends TestCase
             ], false);
     }
 
+    public function test_complaint_guide_is_published_and_listed_in_the_sitemap(): void
+    {
+        $response = $this->get('/guider/reklamation-fonsterrenovering');
+
+        $response->assertOk();
+        $response->assertSee('<title>Reklamation efter fönsterrenovering — Bågspår</title>', false);
+        $response->assertSee('<meta name="description" content="Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och vad verkstaden bör dokumentera per båge vid mottagning, i arbetet och vid leverans.">', false);
+        $response->assertSee('<h1 class="display-heading">Reklamation efter fönsterrenovering</h1>', false);
+        $response->assertSee('REKLAMATION', false);
+        $response->assertSee('href="'.route('guides.index').'"', false);
+        $response->assertSee('href="'.route('guides.intake-protocol').'"', false);
+        $response->assertSee('href="'.route('guides.document-renovation').'"', false);
+        $response->assertSee('href="'.route('register').'"', false);
+        $response->assertSee('href="'.route('contact').'"', false);
+        $response->assertSee('Prova gratis i 30 dagar', false);
+        $response->assertSee('<ol>', false);
+        $response->assertDontSee('frazy', false);
+        $response->assertDontSee('fakty', false);
+        $response->assertDontSee('Kiko', false);
+
+        $html = $response->getContent();
+        $this->assertGreaterThan(0, $this->mainContentWordCount($html));
+        $this->assertArticleSchema(
+            $html,
+            'Reklamation efter fönsterrenovering',
+            route('guides.complaint'),
+            '2026-11-20',
+        );
+
+        $this->get(route('sitemap'))
+            ->assertOk()
+            ->assertSee('<loc>'.rtrim((string) config('app.url'), '/').'/guider/reklamation-fonsterrenovering</loc>', false);
+    }
+
+    public function test_complaint_guide_is_linked_from_the_index_the_intake_protocol_guide_and_the_document_renovation_guide(): void
+    {
+        $this->get(route('guides.index'))
+            ->assertOk()
+            ->assertSee('href="'.route('guides.complaint').'"', false)
+            ->assertSee('Reklamation', false);
+
+        $this->get(route('guides.intake-protocol'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Låt kunden godkänna innan arbetet börjar',
+                'href="'.route('guides.complaint').'"',
+                'Mottagningsprotokollet i Bågspår',
+            ], false);
+
+        $this->get(route('guides.document-renovation'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Projektrapport till kunden eller föreningen',
+                'href="'.route('guides.complaint').'"',
+                'Vanliga misstag',
+            ], false);
+    }
+
     public function test_new_guide_pages_are_indexable_with_an_https_canonical_in_production(): void
     {
         $this->app['env'] = 'production';
@@ -561,6 +619,10 @@ class GuidePageTest extends TestCase
         $this->get(route('guides.costing'))
             ->assertOk()
             ->assertSee('<link rel="canonical" href="https://bagspar.se/guider/efterkalkyl-fonsterrenovering">', false);
+
+        $this->get(route('guides.complaint'))
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="https://bagspar.se/guider/reklamation-fonsterrenovering">', false);
 
         $this->get(route('terms'))
             ->assertOk()
