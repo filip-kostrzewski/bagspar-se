@@ -31,7 +31,7 @@
         </ul>
 
         <h2>Dokumentera per båge</h2>
-        <p>När en båge är en del av ett värdefullt hus är det värt att kunna visa vad den var före arbetet, vad som gjordes och vad som byttes. Det gäller varje båge för sig, inte bara projektet som helhet.</p>
+        <p>När en båge är en del av ett värdefullt hus är det värt att kunna visa vad den var före arbetet, vad som gjordes och vad som byttes. Det gäller varje båge för sig, inte bara projektet som helhet. Inför beslut om vad som ska renoveras eller bytas kan en <a href="{{ route('guides.inventory') }}">fönsterinventering</a> av alla fönster göras först.</p>
         <ul>
             <li>Skick vid mottagningen, med bild före skrapning. Se guiden om <a href="{{ route('guides.intake-protocol') }}">mottagningsprotokollet</a>.</li>
             <li>Vad som lagades och vad som byttes ut, och med vilket material.</li>

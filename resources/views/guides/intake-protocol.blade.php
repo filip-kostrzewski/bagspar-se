@@ -23,7 +23,7 @@
 
         <h2>Skriv skicket per båge, inte per fasad</h2>
         <p>"Några rutor spruckna" hjälper ingen när en kund senare frågar om en viss ruta. Skriv anmärkningen på den båge den gäller: "nedre vänstra rutan sprucken i hörnet", "nederstycket mjukt längst ut till höger", "ett hörnjärn saknas". Har bågen inga anmärkningar går det att låta fältet vara tomt, men bilden före bör ändå finnas.</p>
-        <p>Bågen behöver ett eget nummer som också står på bågen. Hur numret byggs upp står i guiden om <a href="{{ route('guides.marking') }}">märkning av fönsterbågar</a>.</p>
+        <p>Bågen behöver ett eget nummer som också står på bågen. Hur numret byggs upp står i guiden om <a href="{{ route('guides.marking') }}">märkning av fönsterbågar</a>. Har fönstren redan gåtts igenom i en <a href="{{ route('guides.inventory') }}">fönsterinventering</a> kan samma fönster-ID användas här.</p>
 
         <h2>Bilden före tas innan något görs</h2>
         <p>Ta bilden vid öppningen eller direkt när bågen kommer in, innan skrapning eller demontering. Ta en helbild på bågen och en närbild på det som anteckningen nämner. Lägg bilden på bågens kort samma dag, inte i en gemensam mapp. Mer om bilderna står i guiden om att <a href="{{ route('guides.document-renovation') }}">dokumentera fönsterrenoveringen</a>.</p>

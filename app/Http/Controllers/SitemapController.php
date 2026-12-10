@@ -29,6 +29,7 @@ class SitemapController extends Controller
         'guides.heritage',
         'guides.costing',
         'guides.complaint',
+        'guides.inventory',
         'privacy',
         'terms',
         'dpa',
