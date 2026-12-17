@@ -3,7 +3,9 @@
     /** @var string $description */
     /** @var string $pageUrl */
     /** @var string|null $datePublished */
+    /** @var string|null $dateModified */
     $articleDate = $datePublished ?? '2026-10-17';
+    $articleModifiedDate = $dateModified ?? $articleDate;
     $articleSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Article',
@@ -11,7 +13,7 @@
         'description' => $description,
         'inLanguage' => 'sv',
         'datePublished' => $articleDate,
-        'dateModified' => $articleDate,
+        'dateModified' => $articleModifiedDate,
         'mainEntityOfPage' => [
             '@type' => 'WebPage',
             '@id' => $pageUrl,

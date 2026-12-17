@@ -531,7 +531,7 @@ class GuidePageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<title>Reklamation efter fönsterrenovering — Bågspår</title>', false);
-        $response->assertSee('<meta name="description" content="Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och vad verkstaden bör dokumentera per båge vid mottagning, i arbetet och vid leverans.">', false);
+        $response->assertSee('<meta name="description" content="Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och glas, och vad verkstaden bör dokumentera per båge från mottagning till leverans.">', false);
         $response->assertSee('<h1 class="display-heading">Reklamation efter fönsterrenovering</h1>', false);
         $response->assertSee('REKLAMATION', false);
         $response->assertSee('href="'.route('guides.index').'"', false);
@@ -541,6 +541,12 @@ class GuidePageTest extends TestCase
         $response->assertSee('href="'.route('contact').'"', false);
         $response->assertSee('Prova gratis i 30 dagar', false);
         $response->assertSee('<ol>', false);
+        $response->assertSeeInOrder([
+            'Så svarar ni på en reklamation',
+            '<h2>Glasreklamation: sprucket glas, repor och kondens</h2>',
+            'Reklamationer och dokumentation i Bågspår',
+        ], false);
+        $response->assertSee('Vid en glasreklamation är första frågan vilket glas det gäller.', false);
         $response->assertDontSee('frazy', false);
         $response->assertDontSee('fakty', false);
         $response->assertDontSee('Kiko', false);
@@ -552,6 +558,7 @@ class GuidePageTest extends TestCase
             'Reklamation efter fönsterrenovering',
             route('guides.complaint'),
             '2026-11-20',
+            '2026-12-17',
         );
 
         $this->get(route('sitemap'))
@@ -711,7 +718,7 @@ class GuidePageTest extends TestCase
         );
     }
 
-    private function assertArticleSchema(string $html, string $headline, string $pageUrl, string $publishedOn = '2026-10-17'): void
+    private function assertArticleSchema(string $html, string $headline, string $pageUrl, string $publishedOn = '2026-10-17', ?string $modifiedOn = null): void
     {
         preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $matches);
         $schema = null;
@@ -731,7 +738,7 @@ class GuidePageTest extends TestCase
         $this->assertSame($headline, $schema['headline']);
         $this->assertSame('sv', $schema['inLanguage']);
         $this->assertSame($publishedOn, $schema['datePublished']);
-        $this->assertSame($publishedOn, $schema['dateModified']);
+        $this->assertSame($modifiedOn ?? $publishedOn, $schema['dateModified']);
         $this->assertSame($pageUrl, $schema['mainEntityOfPage']['@id']);
         $this->assertSame('Prodi Digital AB', $schema['author']['name']);
         $this->assertSame('Organization', $schema['publisher']['@type']);

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Reklamation efter fönsterrenovering — Bågspår')
-@section('meta_description', 'Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och vad verkstaden bör dokumentera per båge vid mottagning, i arbetet och vid leverans.')
+@section('meta_description', 'Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och glas, och vad verkstaden bör dokumentera per båge från mottagning till leverans.')
 
 @section('content')
 <main id="main" class="guide-page page-shell">
@@ -55,6 +55,11 @@
             <li><strong>Lägg reklamationen och åtgärden på samma kort</strong>, så att historiken för bågen finns på ett ställe.</li>
         </ol>
 
+        <h2>Glasreklamation: sprucket glas, repor och kondens</h2>
+        <p>Vid en glasreklamation är första frågan vilket glas det gäller. Har verkstaden själv bytt eller hanterat rutan är det ert arbete som ska bedömas. Originalglas, till exempel gammalt handdraget glas, kan ha varit skört redan när bågen kom in. Det är inte samma sak som ett fel i ert arbete.</p>
+        <p>Skriv därför glasets skick per ruta vid mottagning: sprickor, repor och bubblor. Ta en bild på varje ruta när bågen kommer in och en ny när den lämnas tillbaka. Då går det att visa om skadan fanns innan.</p>
+        <p>Kondens är en egen fråga. Som allmän vägledning gäller att imma mellan glasen i en isolerruta är ett fel i rutan. Imma mellan inner- och ytterbåge i kopplade bågar beror ofta på ventilationen eller tätningen. Se på fönstret innan ni svarar, så att ni vet vilket fall det är.</p>
+
         <h2>Reklamationer och dokumentation i Bågspår</h2>
         <p>I Bågspår har varje båge ett arbetskort med plats, anteckningar, tid och material. På kortet kan ni lägga privata foton, upp till 20 per båge, och steget visar var bågen är: Mottagen, Skrapning, Trälagning, Glasning, Målning eller Klar.</p>
         <p>Vid mottagning skrivs skicket och bilderna före på varje båges kort. Mottagningsprotokollet kan visas eller laddas ner som PDF, och kunden godkänner via statuslänken eller på plats hos er, med namn och tidpunkt. När alla bågar är klara kan kunden godkänna leveransen via samma statuslänk, och namn och tid sparas. Offerten skrivs per båge och godkänns av kunden med namn. Projektrapporten samlar korten och kan laddas ner som PDF eller skrivas ut.</p>
@@ -78,7 +83,8 @@
 
 @include('partials.article-schema', [
     'headline' => 'Reklamation efter fönsterrenovering',
-    'description' => 'Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och vad verkstaden bör dokumentera per båge vid mottagning, i arbetet och vid leverans.',
+    'description' => 'Vad konsumenttjänstlagen säger om reklamation av fönsterrenovering och glas, och vad verkstaden bör dokumentera per båge från mottagning till leverans.',
     'pageUrl' => route('guides.complaint'),
     'datePublished' => '2026-11-20',
+    'dateModified' => '2026-12-17',
 ])
