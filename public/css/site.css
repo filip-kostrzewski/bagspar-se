@@ -1478,6 +1478,24 @@ textarea {
     margin-top: 16px;
 }
 
+.guide-download {
+    margin: 32px 0;
+    padding: 24px 28px;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--brass);
+}
+
+.guide-download h2 {
+    margin-top: 0;
+}
+
+.guide-download a:not(.button) {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration-color: var(--brass);
+    text-underline-offset: 0.2em;
+}
+
 .admin-signups__actions {
     display: flex;
     flex-wrap: wrap;

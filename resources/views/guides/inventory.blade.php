@@ -11,6 +11,15 @@
     <div class="guide-page__body body-copy">
         <p>En bostadsrättsförening eller fastighetsägare som funderar på att renovera fönstren behöver först veta vad de har. Hur många fönster finns det, vilket skick är de i och vad behöver göras med vart och ett? Svaret är en fönsterinventering. För en fönsterverkstad är den ofta det första steget mot ett uppdrag, och underlaget som offerten bygger på. Den här guiden går igenom vad en inventering är, vem som beställer den, vad protokollet bör innehålla och hur det blir en offert.</p>
 
+        <aside class="guide-download" aria-labelledby="inventory-template-title">
+            <h2 id="inventory-template-title">Ladda ner gratis mall för fönsterinventering (Excel/CSV)</h2>
+            <p>Mallen har kolumner för ID, placering, typ, skick på karm, båge, glas, kitt och beslag, prioritet, åtgärdsförslag och foto-ID, plus två ifyllda exempelrader. Den öppnas direkt i Excel med å, ä och ö på rätt plats.</p>
+            <p>
+                <a class="button" href="{{ route('templates.window-inventory') }}" download onclick="if (typeof window.gtag === 'function') { window.gtag('event', 'download_template', { template_name: 'fonsterinventering_csv', page_path: window.location.pathname }); }">Ladda ner mallen (CSV)</a>
+            </p>
+            <p>Vill du samla inventering, foton och arbetskort i mobilen istället? <a href="{{ route('home') }}#kontakt">Anmäl intresse för pilot →</a></p>
+        </aside>
+
         <h2>Vad är en fönsterinventering?</h2>
         <p>En fönsterinventering är en systematisk genomgång av en byggnads fönster, där varje fönster får ett eget ID och skicket skrivs ner för sig. Resultatet är ett protokoll med skador, förslag på åtgärd och prioritet per fönster.</p>
         <p>Riksantikvarieämbetet beskriver arbetssättet i skriften <a href="https://www.raa.se/publicerat/9789172095892.pdf" rel="noopener">Fönster – historik och råd vid renovering</a>. När det är osäkert om fönstren behöver normalt underhåll eller mer omfattande reparationer bör arbetet enligt skriften börja med en systematisk besiktning av varje fönster för sig. En sådan inventering ger underlag för en mer exakt kostnadsberäkning, och utan besiktning är det lätt att döma ut fönster som skulle gå att bevara. På mindre hus besiktigas alla fönster. På större kan det räcka att först gå igenom ett representativt urval, till exempel fönster i varje väderstreck och av samma ålder och utförande.</p>
@@ -68,4 +77,5 @@
     'description' => 'Så gör fönsterverkstaden en fönsterinventering för BRF och fastighetsägare: ID per fönster, bilder, skador, åtgärd och prioritet – och sedan offert.',
     'pageUrl' => route('guides.inventory'),
     'datePublished' => '2026-12-10',
+    'dateModified' => '2026-12-18',
 ])

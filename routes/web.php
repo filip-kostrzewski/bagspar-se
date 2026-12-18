@@ -15,6 +15,7 @@ use App\Http\Controllers\PilotLeadController;
 use App\Http\Controllers\QuotePublicController;
 use App\Http\Controllers\SignupAdminController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\WindowInventoryTemplateController;
 use App\Http\Controllers\Workshop\AccountController;
 use App\Http\Controllers\Workshop\BillingController;
 use App\Http\Controllers\Workshop\CustomerController;
@@ -61,6 +62,9 @@ Route::view('/guider/fonsterrenovering-kulturhistorisk-byggnad', 'guides.heritag
 Route::view('/guider/efterkalkyl-fonsterrenovering', 'guides.costing')->name('guides.costing');
 Route::view('/guider/reklamation-fonsterrenovering', 'guides.complaint')->name('guides.complaint');
 Route::view('/guider/fonsterinventering', 'guides.inventory')->name('guides.inventory');
+Route::get('/mallar/fonsterinventering.csv', WindowInventoryTemplateController::class)
+    ->middleware('throttle:60,1')
+    ->name('templates.window-inventory');
 Route::redirect('/integritet', '/integritetspolicy', 301);
 Route::view('/integritetspolicy', 'privacy')->name('privacy');
 Route::view('/villkor', 'terms')->name('terms');

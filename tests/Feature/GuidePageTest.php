@@ -622,11 +622,54 @@ class GuidePageTest extends TestCase
             'Fönsterinventering: så gör verkstaden ett protokoll per fönster',
             route('guides.inventory'),
             '2026-12-10',
+            '2026-12-18',
         );
 
         $this->get(route('sitemap'))
             ->assertOk()
             ->assertSee('<loc>'.rtrim((string) config('app.url'), '/').'/guider/fonsterinventering</loc>', false);
+    }
+
+    public function test_inventory_guide_offers_the_template_download_and_links_to_the_pilot_signup(): void
+    {
+        $this->get(route('guides.inventory'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Ladda ner gratis mall för fönsterinventering (Excel/CSV)',
+                'href="'.route('templates.window-inventory').'"',
+                'download_template',
+                'href="'.route('home').'#kontakt"',
+                'Anmäl intresse för pilot',
+                '<h2>Vad är en fönsterinventering?</h2>',
+            ], false);
+    }
+
+    public function test_inventory_template_downloads_as_a_semicolon_csv_with_a_utf8_bom(): void
+    {
+        $response = $this->get('/mallar/fonsterinventering.csv');
+
+        $response->assertOk();
+        $this->assertSame('text/csv; charset=UTF-8', $response->headers->get('Content-Type'));
+        $this->assertStringContainsString('attachment', $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('filename=fonsterinventering-mall-bagspar.csv', $response->headers->get('Content-Disposition'));
+
+        $csv = $response->streamedContent();
+
+        $this->assertStringStartsWith("\xEF\xBB\xBF", $csv);
+
+        $lines = explode("\n", trim(substr($csv, 3)));
+
+        $this->assertCount(3, $lines);
+        $this->assertSame(
+            ['Fönster-ID', 'Byggnad/Våning', 'Rum/Väderstreck', 'Typ/Antal bågar', 'Ca byggår', 'Karm – skick', 'Båge – skick', 'Glas – typ & skick', 'Kitt & färg', 'Beslag & tätningslist', 'Prioritet (1-3)', 'Åtgärdsförslag', 'Foto-ID', 'Anteckning'],
+            str_getcsv($lines[0], ';', '"', '\\'),
+        );
+        $this->assertStringStartsWith('F-101;', $lines[1]);
+        $this->assertStringContainsString('Kopplat 2-luftsfönster', $lines[1]);
+        $this->assertStringContainsString('Kitt sprucket på sydsidan', $lines[1]);
+        $this->assertStringStartsWith('F-102;', $lines[2]);
+        $this->assertStringContainsString('Begynnande röta i bottenstycke', $lines[2]);
+        $this->assertCount(14, str_getcsv($lines[1], ';', '"', '\\'));
     }
 
     public function test_inventory_guide_is_linked_from_the_index_the_heritage_guide_and_the_intake_protocol_guide(): void
